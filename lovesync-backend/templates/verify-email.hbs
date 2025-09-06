@@ -1,0 +1,351 @@
+<html lang='en'>
+  <head>
+    <meta charset='UTF-8' />
+    <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+    <meta http-equiv='X-UA-Compatible' content='IE=edge' />
+    <title>Verify Your {{companyName}} Account</title>
+    <style>
+      /* Reset and base styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+          'Helvetica Neue', Arial, sans-serif;
+        line-height: 1.6;
+        color: #333333;
+        background-color: #f8fafc;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Container */
+      .email-container {
+        max-width: 600px;
+        margin: 0 auto;
+        background-color: #ffffff;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow:
+          0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+
+      /* Header */
+      .header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 40px 30px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.1)"/><circle cx="10" cy="60" r="0.5" fill="rgba(255,255,255,0.1)"/><circle cx="90" cy="40" r="0.5" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+        opacity: 0.3;
+      }
+
+      .logo {
+        position: relative;
+        z-index: 1;
+      }
+
+      .logo img {
+        width: 80px;
+        height: 80px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 16px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .header h1 {
+        color: #ffffff;
+        font-size: 28px;
+        font-weight: 700;
+        margin-top: 20px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        position: relative;
+        z-index: 1;
+      }
+
+      .header p {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 16px;
+        margin-top: 8px;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Content */
+      .content {
+        padding: 40px 30px;
+      }
+
+      .greeting {
+        font-size: 18px;
+        color: #1f2937;
+        margin-bottom: 24px;
+        font-weight: 500;
+      }
+
+      .greeting .username {
+        color: #667eea;
+        font-weight: 600;
+      }
+
+      .description {
+        font-size: 16px;
+        color: #6b7280;
+        margin-bottom: 32px;
+        line-height: 1.7;
+      }
+
+      /* CTA Button */
+      .cta-section {
+        text-align: center;
+        margin: 40px 0;
+      }
+
+      .cta-button {
+        display: inline-block;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #ffffff !important;
+        text-decoration: none;
+        padding: 18px 40px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 16px;
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+      }
+
+      /* Info box */
+      .info-box {
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 24px;
+        margin: 32px 0;
+        text-align: center;
+      }
+
+      .info-box .icon {
+        font-size: 24px;
+        color: #667eea;
+        margin-bottom: 12px;
+      }
+
+      .info-box h3 {
+        color: #1f2937;
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+
+      .info-box p {
+        color: #6b7280;
+        font-size: 14px;
+        margin: 0;
+      }
+
+      /* Divider */
+      .divider {
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          #e5e7eb,
+          transparent
+        );
+        margin: 32px 0;
+      }
+
+      /* Footer */
+      .footer {
+        background-color: #f8fafc;
+        padding: 30px;
+        text-align: center;
+        border-top: 1px solid #e5e7eb;
+      }
+
+      .footer-content {
+        color: #6b7280;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .footer-content .company-name {
+        color: #667eea;
+        font-weight: 600;
+      }
+
+      .footer-content .tagline {
+        color: #9ca3af;
+        font-size: 12px;
+        margin-top: 8px;
+      }
+
+      .footer-content .support {
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px solid #e5e7eb;
+      }
+
+      .footer-content .support a {
+        color: #667eea;
+        text-decoration: none;
+      }
+
+      /* Responsive */
+      @media only screen and (max-width: 600px) {
+        .email-container {
+          margin: 0;
+          border-radius: 0;
+        }
+
+        .header,
+        .content,
+        .footer {
+          padding: 30px 20px;
+        }
+
+        .header h1 {
+          font-size: 24px;
+        }
+
+        .cta-button {
+          padding: 16px 32px;
+          font-size: 15px;
+        }
+      }
+
+      /* Dark mode support */
+      @media (prefers-color-scheme: dark) {
+        body {
+          background-color: #1f2937;
+        }
+
+        .email-container {
+          background-color: #374151;
+        }
+
+        .content {
+          color: #f9fafb;
+        }
+
+        .greeting {
+          color: #f9fafb;
+        }
+
+        .description {
+          color: #d1d5db;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class='email-container'>
+      <!-- Header -->
+      <div class='header'>
+        <div class='logo'>
+          <img
+            src='https://res.cloudinary.com/dyaetoldv/image/upload/v1750800316/lovesync_wffr5d.png'
+            alt='{{companyName}} Logo'
+          />
+        </div>
+        <h1>Verify Your Account</h1>
+        <p>Complete your registration to start your faith journey</p>
+      </div>
+
+      <!-- Content -->
+      <div class='content'>
+        <div class='greeting'>
+          Hello
+          <span class='username'>{{username}}</span>! 👋
+        </div>
+
+        <div class='description'>
+          Welcome to
+          <strong>{{companyName}}</strong>! We're excited to have you join our
+          community where meaningful connections are built on shared faith and
+          values.
+        </div>
+
+        <div class='description'>
+          To complete your registration and begin discovering like-minded
+          believers, please verify your email address by clicking the button
+          below:
+        </div>
+
+        <!-- CTA Button -->
+        <div class='cta-section'>
+          <a href='{{verificationUrl}}' class='cta-button'>
+            ✨ Verify My Email
+          </a>
+        </div>
+
+        <!-- Info Box -->
+        <div class='info-box'>
+          <div class='icon'>⏰</div>
+          <h3>Link Expires Soon</h3>
+          <p>This verification link will expire in 24 hours for your security.
+            If you didn't request this account, please ignore this email.</p>
+        </div>
+
+        <div class='divider'></div>
+
+        <div class='description'>
+          <strong>What's next?</strong>
+          After verification, you'll be able to:
+        </div>
+
+        <ul
+          style='color: #6b7280; font-size: 16px; line-height: 1.8; margin-left: 20px;'
+        >
+          <li>Complete your profile with faith details</li>
+          <li>Set your spiritual preferences</li>
+          <li>Discover compatible believers</li>
+          <li>Join prayer circles and faith communities</li>
+        </ul>
+      </div>
+
+      <!-- Footer -->
+      <div class='footer'>
+        <div class='footer-content'>
+          <div class='company-name'>{{companyName}}</div>
+          <div class='tagline'>Connecting Hearts Through Faith</div>
+
+          <div class='support'>
+            Need help?
+            <a href='mailto:{{supportEmail}}'>Contact Support</a>
+          </div>
+
+          <div style='margin-top: 16px; color: #9ca3af; font-size: 12px;'>
+            &copy;
+            {{year}}
+            {{companyName}}. All rights reserved.
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

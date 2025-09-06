@@ -1,0 +1,424 @@
+<html lang='en'>
+  <head>
+    <meta charset='UTF-8' />
+    <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+    <meta http-equiv='X-UA-Compatible' content='IE=edge' />
+    <title>New Match on {{companyName}}!</title>
+    <style>
+      /* Reset and base styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+          'Helvetica Neue', Arial, sans-serif;
+        line-height: 1.6;
+        color: #333333;
+        background-color: #f8fafc;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Container */
+      .email-container {
+        max-width: 600px;
+        margin: 0 auto;
+        background-color: #ffffff;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow:
+          0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+
+      /* Header */
+      .header {
+        background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+        padding: 40px 30px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.1)"/><circle cx="10" cy="60" r="0.5" fill="rgba(255,255,255,0.1)"/><circle cx="90" cy="40" r="0.5" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+        opacity: 0.3;
+      }
+
+      .logo {
+        position: relative;
+        z-index: 1;
+      }
+
+      .logo img {
+        width: 80px;
+        height: 80px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 16px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .header h1 {
+        color: #ffffff;
+        font-size: 32px;
+        font-weight: 700;
+        margin-top: 20px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        position: relative;
+        z-index: 1;
+      }
+
+      .header p {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 18px;
+        margin-top: 8px;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Content */
+      .content {
+        padding: 40px 30px;
+      }
+
+      .greeting {
+        font-size: 20px;
+        color: #1f2937;
+        margin-bottom: 24px;
+        font-weight: 600;
+      }
+
+      .greeting .username {
+        color: #ec4899;
+        font-weight: 700;
+      }
+
+      .description {
+        font-size: 16px;
+        color: #6b7280;
+        margin-bottom: 32px;
+        line-height: 1.7;
+      }
+
+      /* Match Card */
+      .match-card {
+        background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+        border: 2px solid #f9a8d4;
+        border-radius: 16px;
+        padding: 32px;
+        margin: 32px 0;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .match-card::before {
+        content: '💕';
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        font-size: 60px;
+        opacity: 0.1;
+        transform: rotate(15deg);
+      }
+
+      .match-card h2 {
+        color: #be185d;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+
+      .match-card .matched-name {
+        color: #ec4899;
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+
+      .compatibility-score {
+        background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+        color: white;
+        padding: 12px 24px;
+        border-radius: 25px;
+        font-weight: 600;
+        font-size: 18px;
+        display: inline-block;
+        margin: 16px 0;
+      }
+
+      /* Next Steps */
+      .next-steps {
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        border: 1px solid #fbbf24;
+        border-radius: 12px;
+        padding: 24px;
+        margin: 32px 0;
+      }
+
+      .next-steps h3 {
+        color: #92400e;
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 16px;
+        text-align: center;
+      }
+
+      .next-steps ul {
+        color: #a16207;
+        font-size: 16px;
+        line-height: 1.8;
+        margin-left: 20px;
+      }
+
+      /* CTA Button */
+      .cta-section {
+        text-align: center;
+        margin: 40px 0;
+      }
+
+      .cta-button {
+        display: inline-block;
+        background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+        color: #ffffff !important;
+        text-decoration: none;
+        padding: 18px 40px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 16px;
+        box-shadow: 0 10px 25px rgba(236, 72, 153, 0.3);
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 35px rgba(236, 72, 153, 0.4);
+      }
+
+      /* Faith Journey Info */
+      .faith-journey {
+        background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+        border: 1px solid #7dd3fc;
+        border-radius: 12px;
+        padding: 24px;
+        margin: 32px 0;
+      }
+
+      .faith-journey h3 {
+        color: #0c4a6e;
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 16px;
+        text-align: center;
+      }
+
+      .faith-journey p {
+        color: #0369a1;
+        font-size: 16px;
+        text-align: center;
+        margin: 0;
+      }
+
+      /* Divider */
+      .divider {
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          #e5e7eb,
+          transparent
+        );
+        margin: 32px 0;
+      }
+
+      /* Footer */
+      .footer {
+        background-color: #f8fafc;
+        padding: 30px;
+        text-align: center;
+        border-top: 1px solid #e5e7eb;
+      }
+
+      .footer-content {
+        color: #6b7280;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .footer-content .company-name {
+        color: #ec4899;
+        font-weight: 600;
+      }
+
+      .footer-content .tagline {
+        color: #9ca3af;
+        font-size: 12px;
+        margin-top: 8px;
+      }
+
+      .footer-content .support {
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px solid #e5e7eb;
+      }
+
+      .footer-content .support a {
+        color: #ec4899;
+        text-decoration: none;
+      }
+
+      /* Responsive */
+      @media only screen and (max-width: 600px) {
+        .email-container {
+          margin: 0;
+          border-radius: 0;
+        }
+
+        .header,
+        .content,
+        .footer {
+          padding: 30px 20px;
+        }
+
+        .header h1 {
+          font-size: 28px;
+        }
+
+        .match-card {
+          padding: 24px 20px;
+        }
+
+        .cta-button {
+          display: block;
+          margin: 10px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class='email-container'>
+      <!-- Header -->
+      <div class='header'>
+        <div class='logo'>
+          <img
+            src='https://res.cloudinary.com/dyaetoldv/image/upload/v1750800316/lovesync_wffr5d.png'
+            alt='{{companyName}} Logo'
+          />
+        </div>
+        <h1>💕 New Match!</h1>
+        <p>God has brought someone special into your life</p>
+      </div>
+
+      <!-- Content -->
+      <div class='content'>
+        <div class='greeting'>
+          Congratulations
+          <span class='username'>{{username}}</span>! 🎊
+        </div>
+
+        <div class='description'>
+          We're excited to share that you have a new match on
+          {{companyName}}! This could be the beginning of a beautiful
+          faith-based relationship.
+        </div>
+
+        <!-- Match Card -->
+        <div class='match-card'>
+          <h2>You matched with</h2>
+          <div class='matched-name'>{{matchedUsername}}</div>
+
+          <div class='compatibility-score'>
+            {{compatibilityScore}}% Match
+          </div>
+
+          <p style='color: #6b7280; font-size: 16px; margin-top: 16px;'>
+            This match is based on your shared faith values, spiritual goals,
+            and compatibility factors.
+          </p>
+        </div>
+
+        <!-- CTA Button -->
+        <div class='cta-section'>
+          <a href='{{matchUrl}}' class='cta-button'>
+            💬 View Your Match
+          </a>
+        </div>
+
+        <!-- Next Steps -->
+        <div class='next-steps'>
+          <h3>🚀 What Happens Next?</h3>
+          <ul>
+            <li><strong>Start a prayer partnership</strong>
+              - Begin your spiritual journey together</li>
+            <li><strong>Complete faith milestones</strong>
+              - Unlock messaging through shared activities</li>
+            <li><strong>Have spiritual conversations</strong>
+              - Build connection through shared values</li>
+            <li><strong>Take it slow</strong>
+              - Focus on building a strong foundation</li>
+          </ul>
+        </div>
+
+        <!-- Faith Journey Info -->
+        <div class='faith-journey'>
+          <h3>🙏 Faith-First Approach</h3>
+          <p>
+            Remember,
+            {{companyName}}
+            is designed to help you build relationships that start with shared
+            faith and values. Take time to pray together and grow spiritually
+            before rushing into romance.
+          </p>
+        </div>
+
+        <div class='divider'></div>
+
+        <div class='description'>
+          <strong>💡 Pro Tip:</strong>
+          Start by sharing your favorite Bible verses, prayer requests, or
+          spiritual goals. This helps build a deeper connection based on your
+          shared faith journey.
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class='footer'>
+        <div class='footer-content'>
+          <div class='company-name'>{{companyName}}</div>
+          <div class='tagline'>Connecting Hearts Through Faith</div>
+
+          <div class='support'>
+            Questions?
+            <a href='mailto:{{supportEmail}}'>Contact Support</a>
+          </div>
+
+          <div style='margin-top: 16px; color: #9ca3af; font-size: 12px;'>
+            &copy;
+            {{year}}
+            {{companyName}}. All rights reserved.
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+
+
+
+
+
+

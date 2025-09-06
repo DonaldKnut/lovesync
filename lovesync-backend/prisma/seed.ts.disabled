@@ -1,0 +1,231 @@
+import { PrismaClient } from '@prisma/client';
+
+const prisma = new PrismaClient();
+
+async function main() {
+  console.log('🌱 Seeding LoveSync database...');
+
+  // Create Spiritual Paths
+  console.log('📖 Creating spiritual paths...');
+  
+  const spiritualPaths = [
+    {
+      type: 'BIBLE_STUDY',
+      name: 'Bible Study Path',
+      description: 'Deepen your understanding of God\'s word and grow in biblical knowledge',
+      icon: 'bible',
+      color: '#8B5CF6',
+      duration: 30,
+      requirements: ['Daily Bible reading', 'Weekly study group', 'Scripture memorization'],
+      rewards: ['Biblical wisdom', 'Spiritual growth', 'Community connection'],
+    },
+    {
+      type: 'MISSIONS',
+      name: 'Missions Path',
+      description: 'Serve God through local and global mission work',
+      icon: 'globe',
+      color: '#10B981',
+      duration: 45,
+      requirements: ['Mission training', 'Service projects', 'Cross-cultural engagement'],
+      rewards: ['Heart for missions', 'Service experience', 'Global perspective'],
+    },
+    {
+      type: 'WORSHIP',
+      name: 'Worship Path',
+      description: 'Develop your worship and praise ministry',
+      icon: 'music',
+      color: '#F59E0B',
+      duration: 21,
+      requirements: ['Worship practice', 'Musical training', 'Spiritual preparation'],
+      rewards: ['Worship skills', 'Musical talent', 'Spiritual expression'],
+    },
+    {
+      type: 'FAMILY',
+      name: 'Family Building Path',
+      description: 'Prepare for godly marriage and family life',
+      icon: 'home',
+      color: '#EF4444',
+      duration: 60,
+      requirements: ['Marriage preparation', 'Family values study', 'Relationship building'],
+      rewards: ['Marriage readiness', 'Family wisdom', 'Relationship skills'],
+    },
+    {
+      type: 'EVANGELISM',
+      name: 'Evangelism Path',
+      description: 'Share the gospel and lead others to Christ',
+      icon: 'megaphone',
+      color: '#06B6D4',
+      duration: 40,
+      requirements: ['Evangelism training', 'Gospel sharing', 'Discipleship'],
+      rewards: ['Soul-winning skills', 'Boldness in faith', 'Kingdom impact'],
+    },
+    {
+      type: 'DISCIPLESHIP',
+      name: 'Discipleship Path',
+      description: 'Grow as a disciple and mentor others',
+      icon: 'users',
+      color: '#8B5CF6',
+      duration: 90,
+      requirements: ['Mentorship training', 'Leadership development', 'Character building'],
+      rewards: ['Leadership skills', 'Mentorship ability', 'Spiritual maturity'],
+    },
+    {
+      type: 'COMMUNITY_SERVICE',
+      name: 'Community Service Path',
+      description: 'Serve your community with Christ-like love',
+      icon: 'heart',
+      color: '#EC4899',
+      duration: 35,
+      requirements: ['Service projects', 'Community engagement', 'Compassion ministry'],
+      rewards: ['Service heart', 'Community impact', 'Compassion skills'],
+    },
+    {
+      type: 'SOCIAL_JUSTICE',
+      name: 'Social Justice Path',
+      description: 'Advocate for justice and equality in society',
+      icon: 'scale',
+      color: '#6366F1',
+      duration: 50,
+      requirements: ['Justice education', 'Advocacy work', 'Policy engagement'],
+      rewards: ['Justice awareness', 'Advocacy skills', 'Social impact'],
+    },
+    {
+      type: 'YOUTH_MINISTRY',
+      name: 'Youth Ministry Path',
+      description: 'Minister to and mentor young people',
+      icon: 'star',
+      color: '#F97316',
+      duration: 25,
+      requirements: ['Youth ministry training', 'Mentorship skills', 'Age-appropriate teaching'],
+      rewards: ['Youth ministry skills', 'Mentorship ability', 'Generational impact'],
+    },
+    {
+      type: 'PRAYER_WARRIOR',
+      name: 'Prayer Warrior Path',
+      description: 'Develop a powerful prayer life and intercessory ministry',
+      icon: 'prayer',
+      color: '#7C3AED',
+      duration: 100,
+      requirements: ['Daily prayer', 'Intercessory prayer', 'Prayer journaling'],
+      rewards: ['Prayer power', 'Spiritual authority', 'Intercessory ability'],
+    },
+  ];
+
+  for (const path of spiritualPaths) {
+    await prisma.spiritualPath.upsert({
+      where: { type: path.type },
+      update: path,
+      create: path,
+    });
+  }
+
+  // Create Prayer Circles
+  console.log('🙏 Creating prayer circles...');
+  
+  const prayerCircles = [
+    {
+      type: 'MARRIAGE_SEEKING',
+      name: 'God-Fearing Spouse Prayer Circle',
+      description: 'Praying for God to bring the right spouse into our lives',
+      intention: 'Seeking a godly marriage partner',
+      duration: 21,
+      maxMembers: 15,
+      startDate: new Date(),
+      endDate: new Date(Date.now() + 21 * 24 * 60 * 60 * 1000),
+    },
+    {
+      type: 'MINISTRY_PARTNERSHIP',
+      name: 'Ministry Partnership Prayer Circle',
+      description: 'Praying for ministry partners to serve God together',
+      intention: 'Finding ministry partners',
+      duration: 30,
+      maxMembers: 12,
+      startDate: new Date(),
+      endDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
+    },
+    {
+      type: 'FAMILY_BUILDING',
+      name: 'Family Building Prayer Circle',
+      description: 'Praying for wisdom in building godly families',
+      intention: 'Building strong Christian families',
+      duration: 40,
+      maxMembers: 20,
+      startDate: new Date(),
+      endDate: new Date(Date.now() + 40 * 24 * 60 * 60 * 1000),
+    },
+    {
+      type: 'SPIRITUAL_GROWTH',
+      name: 'Spiritual Growth Prayer Circle',
+      description: 'Praying for spiritual growth and maturity',
+      intention: 'Growing in faith and spiritual maturity',
+      duration: 14,
+      maxMembers: 18,
+      startDate: new Date(),
+      endDate: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000),
+    },
+    {
+      type: 'MISSION_WORK',
+      name: 'Mission Work Prayer Circle',
+      description: 'Praying for mission opportunities and partners',
+      intention: 'Finding mission partners and opportunities',
+      duration: 25,
+      maxMembers: 10,
+      startDate: new Date(),
+      endDate: new Date(Date.now() + 25 * 24 * 60 * 60 * 1000),
+    },
+    {
+      type: 'CHURCH_PLANTING',
+      name: 'Church Planting Prayer Circle',
+      description: 'Praying for church planting opportunities and partners',
+      intention: 'Church planting and ministry expansion',
+      duration: 60,
+      maxMembers: 8,
+      startDate: new Date(),
+      endDate: new Date(Date.now() + 60 * 24 * 60 * 60 * 1000),
+    },
+    {
+      type: 'YOUTH_MENTORSHIP',
+      name: 'Youth Mentorship Prayer Circle',
+      description: 'Praying for youth ministry and mentorship opportunities',
+      intention: 'Mentoring and guiding young people',
+      duration: 35,
+      maxMembers: 15,
+      startDate: new Date(),
+      endDate: new Date(Date.now() + 35 * 24 * 60 * 60 * 1000),
+    },
+    {
+      type: 'PRAYER_WARRIOR',
+      name: 'Prayer Warrior Circle',
+      description: 'Intercessory prayer for spiritual breakthroughs',
+      intention: 'Spiritual warfare and intercessory prayer',
+      duration: 7,
+      maxMembers: 25,
+      startDate: new Date(),
+      endDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+    },
+  ];
+
+  for (const circle of prayerCircles) {
+    await prisma.prayerCircle.upsert({
+      where: { 
+        type_intention: {
+          type: circle.type,
+          intention: circle.intention,
+        }
+      },
+      update: circle,
+      create: circle,
+    });
+  }
+
+  console.log('✅ Database seeded successfully!');
+}
+
+main()
+  .catch((e) => {
+    console.error('❌ Error seeding database:', e);
+    process.exit(1);
+  })
+  .finally(async () => {
+    await prisma.$disconnect();
+  });
