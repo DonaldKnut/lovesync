@@ -1,274 +1,165 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { motion, useInView } from "framer-motion";
+import { Star, Quote } from "lucide-react";
+
+const testimonials = [
+  {
+    name: "Sarah & Michael",
+    location: "Nashville, TN",
+    story:
+      "We met on LoveSync and instantly connected over our shared faith. After 6 months of dating, Michael proposed at our church. We're getting married next spring!",
+    rating: 5,
+    avatar: "SM",
+  },
+  {
+    name: "David Chen",
+    location: "Austin, TX",
+    story:
+      "As a pastor, I was looking for someone who shared my deep commitment to Christ. LoveSync helped me find Jessica, and we're now planning our future ministry together.",
+    rating: 5,
+    avatar: "DC",
+  },
+  {
+    name: "Emily Rodriguez",
+    location: "Miami, FL",
+    story:
+      "I was skeptical about online dating, but LoveSync's faith-based approach made all the difference. Carlos and I are celebrating our 1-year anniversary this month!",
+    rating: 5,
+    avatar: "ER",
+  },
+  {
+    name: "James & Rachel",
+    location: "Seattle, WA",
+    story:
+      "We both joined LoveSync looking for meaningful connections. Our first date was at a local coffee shop, and we talked for hours about our faith journey.",
+    rating: 5,
+    avatar: "JR",
+  },
+  {
+    name: "Amanda Thompson",
+    location: "Denver, CO",
+    story:
+      "LoveSync's community features helped me meet other Christian singles in my area. I'm grateful for the authentic connections I've made through this platform.",
+    rating: 5,
+    avatar: "AT",
+  },
+  {
+    name: "Robert & Lisa",
+    location: "Charlotte, NC",
+    story:
+      "We were both widowed and looking for love again. LoveSync brought us together, and we're proof that God has a plan for everyone, no matter their age.",
+    rating: 5,
+    avatar: "RL",
+  },
+];
 
 export default function Testimonials() {
-  const scrollRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const scrollContainer = scrollRef.current;
-    if (!scrollContainer) return;
-
-    const scroll = () => {
-      if (
-        scrollContainer.scrollLeft >=
-        scrollContainer.scrollWidth - scrollContainer.clientWidth
-      ) {
-        scrollContainer.scrollLeft = 0;
-      } else {
-        scrollContainer.scrollLeft += 1;
-      }
-    };
-
-    const interval = setInterval(scroll, 50);
-    return () => clearInterval(interval);
-  }, []);
+  const sectionRef = useRef<HTMLElement>(null);
+  const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
 
   return (
-    <section className="py-20 px-6 bg-white overflow-hidden">
+    <section id="testimonials" ref={sectionRef} className="py-20 px-6 bg-white">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="text-center mb-16">
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8 }}
+          className="text-center mb-16"
+        >
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-            Real Stories from
+            Success Stories from
             <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
               {" "}
-              Real Couples
+              LoveSync Couples
             </span>
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Don't just take our word for it. Here are some of the amazing love
-            stories that started right here on LoveSync.
+            Real people finding real love through faith-based connections. These
+            are just a few of the thousands of success stories from LoveSync.
           </p>
+        </motion.div>
+
+        {/* Testimonials Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+          {testimonials.map((testimonial, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 50 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.8, delay: index * 0.1 }}
+              className="group"
+            >
+              <div className="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-purple-100 h-full">
+                {/* Quote Icon */}
+                <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mb-6">
+                  <Quote className="w-6 h-6 text-white" />
+                </div>
+
+                {/* Rating */}
+                <div className="flex items-center mb-4">
+                  {[...Array(testimonial.rating)].map((_, i) => (
+                    <Star
+                      key={i}
+                      className="w-5 h-5 text-yellow-400 fill-current"
+                    />
+                  ))}
+                </div>
+
+                {/* Story */}
+                <p className="text-gray-700 leading-relaxed mb-6 italic">
+                  "{testimonial.story}"
+                </p>
+
+                {/* Author */}
+                <div className="flex items-center">
+                  <div className="w-12 h-12 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full flex items-center justify-center text-white font-semibold text-lg mr-4">
+                    {testimonial.avatar}
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-gray-900">
+                      {testimonial.name}
+                    </h4>
+                    <p className="text-gray-600 text-sm">
+                      {testimonial.location}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          ))}
         </div>
 
-        {/* Scrolling Testimonials Container */}
-        <div
-          ref={scrollRef}
-          className="flex gap-8 overflow-x-hidden whitespace-nowrap pb-8"
-          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+        {/* Stats Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, delay: 0.6 }}
+          className="text-center"
         >
-          {/* First set of testimonials */}
-          <div className="flex gap-8 flex-shrink-0">
-            <div className="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-500 border border-gray-100 w-80 md:w-96 flex-shrink-0 overflow-hidden relative">
-              {/* Decorative accent */}
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-purple-500 to-pink-500"></div>
-
-              {/* Quote icon */}
-              <div className="text-4xl text-purple-200 mb-6">"</div>
-
-              {/* Testimonial text */}
-              <div className="mb-8">
-                <p className="text-gray-700 leading-relaxed text-base mb-4">
-                  LoveSync helped me find someone who truly understands my faith
-                  and values. The connection was instant and genuine.
-                </p>
-                <p className="text-gray-700 leading-relaxed text-base">
-                  We're now planning our future together, and I couldn't be
-                  happier.
-                </p>
+          <div className="bg-gradient-to-r from-purple-600 to-pink-600 rounded-3xl p-12 text-white">
+            <h3 className="text-3xl font-bold mb-8">
+              Join Thousands of Happy Couples
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div>
+                <div className="text-4xl font-bold mb-2">50,000+</div>
+                <div className="text-purple-100">Active Users</div>
               </div>
-
-              {/* Author info */}
-              <div className="flex items-center space-x-4 border-t border-gray-100 pt-6">
-                <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white font-semibold text-sm">
-                  AO
-                </div>
-                <div className="flex-1 min-w-0">
-                  <h4 className="font-semibold text-gray-900 text-base">
-                    Adaora Okonkwo
-                  </h4>
-                  <p className="text-gray-600 text-sm">Lagos, Nigeria</p>
-                </div>
+              <div>
+                <div className="text-4xl font-bold mb-2">2,500+</div>
+                <div className="text-purple-100">Successful Matches</div>
               </div>
-            </div>
-
-            <div className="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-500 border border-gray-100 w-80 md:w-96 flex-shrink-0 overflow-hidden relative">
-              {/* Decorative accent */}
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-purple-500 to-pink-500"></div>
-
-              {/* Quote icon */}
-              <div className="text-4xl text-purple-200 mb-6">"</div>
-
-              {/* Testimonial text */}
-              <div className="mb-8">
-                <p className="text-gray-700 leading-relaxed text-base mb-4">
-                  I was skeptical about online dating, but LoveSync's
-                  faith-based approach made all the difference.
-                </p>
-                <p className="text-gray-700 leading-relaxed text-base">
-                  We connected over our shared beliefs and now serve together in
-                  our church.
-                </p>
-                </div>
-
-              {/* Author info */}
-              <div className="flex items-center space-x-4 border-t border-gray-100 pt-6">
-                <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white font-semibold text-sm">
-                  KE
-                </div>
-                <div className="flex-1 min-w-0">
-                  <h4 className="font-semibold text-gray-900 text-base">
-                    Kemi Eze
-                  </h4>
-                  <p className="text-gray-600 text-sm">Abuja, Nigeria</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-500 border border-gray-100 w-80 md:w-96 flex-shrink-0 overflow-hidden relative">
-              {/* Decorative accent */}
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-purple-500 to-pink-500"></div>
-
-              {/* Quote icon */}
-              <div className="text-4xl text-purple-200 mb-6">"</div>
-
-              {/* Testimonial text */}
-              <div className="mb-8">
-                <p className="text-gray-700 leading-relaxed text-base mb-4">
-                  Finding someone who shares my Christian values was my
-                  priority. LoveSync delivered exactly what I was looking for.
-                </p>
-                <p className="text-gray-700 leading-relaxed text-base">
-                  We're building a beautiful relationship based on faith and
-                  love.
-                </p>
-              </div>
-
-              {/* Author info */}
-              <div className="flex items-center space-x-4 border-t border-gray-100 pt-6">
-                <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white font-semibold text-sm">
-                  UO
-                </div>
-                <div className="flex-1 min-w-0">
-                  <h4 className="font-semibold text-gray-900 text-base">
-                    Uche Okafor
-                  </h4>
-                  <p className="text-gray-600 text-sm">
-                    Port Harcourt, Nigeria
-                  </p>
-                </div>
+              <div>
+                <div className="text-4xl font-bold mb-2">98%</div>
+                <div className="text-purple-100">Satisfaction Rate</div>
               </div>
             </div>
           </div>
-
-          {/* Duplicate set for seamless loop */}
-          <div className="flex gap-8 flex-shrink-0">
-            <div className="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-500 border border-gray-100 w-80 md:w-96 flex-shrink-0 overflow-hidden relative">
-              {/* Decorative accent */}
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-purple-500 to-pink-500"></div>
-
-              {/* Quote icon */}
-              <div className="text-4xl text-purple-200 mb-6">"</div>
-
-              {/* Testimonial text */}
-              <div className="mb-8">
-                <p className="text-gray-700 leading-relaxed text-base mb-4">
-                  LoveSync helped me find someone who truly understands my faith
-                  and values. The connection was instant and genuine.
-                </p>
-                <p className="text-gray-700 leading-relaxed text-base">
-                  We're now planning our future together, and I couldn't be
-                  happier.
-                </p>
-                  </div>
-
-              {/* Author info */}
-              <div className="flex items-center space-x-4 border-t border-gray-100 pt-6">
-                <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white font-semibold text-sm">
-                  AO
-                  </div>
-                <div className="flex-1 min-w-0">
-                  <h4 className="font-semibold text-gray-900 text-base">
-                    Adaora Okonkwo
-                  </h4>
-                  <p className="text-gray-600 text-sm">Lagos, Nigeria</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-500 border border-gray-100 w-80 md:w-96 flex-shrink-0 overflow-hidden relative">
-              {/* Decorative accent */}
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-purple-500 to-pink-500"></div>
-
-              {/* Quote icon */}
-              <div className="text-4xl text-purple-200 mb-6">"</div>
-
-              {/* Testimonial text */}
-              <div className="mb-8">
-                <p className="text-gray-700 leading-relaxed text-base mb-4">
-                  I was skeptical about online dating, but LoveSync's
-                  faith-based approach made all the difference.
-                </p>
-                <p className="text-gray-700 leading-relaxed text-base">
-                  We connected over our shared beliefs and now serve together in
-                  our church.
-                </p>
-        </div>
-
-              {/* Author info */}
-              <div className="flex items-center space-x-4 border-t border-gray-100 pt-6">
-                <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white font-semibold text-sm">
-                  KE
-                </div>
-                <div className="flex-1 min-w-0">
-                  <h4 className="font-semibold text-gray-900 text-base">
-                    Kemi Eze
-                  </h4>
-                  <p className="text-gray-600 text-sm">Abuja, Nigeria</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-500 border border-gray-100 w-80 md:w-96 flex-shrink-0 overflow-hidden relative">
-              {/* Decorative accent */}
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-purple-500 to-pink-500"></div>
-
-              {/* Quote icon */}
-              <div className="text-4xl text-purple-200 mb-6">"</div>
-
-              {/* Testimonial text */}
-              <div className="mb-8">
-                <p className="text-gray-700 leading-relaxed text-base mb-4">
-                  Finding someone who shares my Christian values was my
-                  priority. LoveSync delivered exactly what I was looking for.
-                </p>
-                <p className="text-gray-700 leading-relaxed text-base">
-                  We're building a beautiful relationship based on faith and
-                  love.
-                </p>
-              </div>
-
-              {/* Author info */}
-              <div className="flex items-center space-x-4 border-t border-gray-100 pt-6">
-                <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white font-semibold text-sm">
-                  UO
-                </div>
-                <div className="flex-1 min-w-0">
-                  <h4 className="font-semibold text-gray-900 text-base">
-                    Uche Okafor
-                  </h4>
-                  <p className="text-gray-600 text-sm">
-                    Port Harcourt, Nigeria
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom CTA */}
-        <div className="text-center mt-16">
-          <p className="text-gray-600 mb-6">
-            Ready to write your own love story?
-          </p>
-          <button className="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-4 rounded-full text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
-            Join LoveSync Today
-          </button>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
 }
-
-

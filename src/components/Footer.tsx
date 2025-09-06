@@ -1,7 +1,16 @@
-'use client'
+"use client";
 
-import { motion } from 'framer-motion'
-import { Heart, Mail, Phone, MapPin, Facebook, Twitter, Instagram, Youtube } from 'lucide-react'
+import { motion } from "framer-motion";
+import {
+  Heart,
+  Mail,
+  Phone,
+  MapPin,
+  Facebook,
+  Twitter,
+  Instagram,
+  Youtube,
+} from "lucide-react";
 
 export default function Footer() {
   return (
@@ -21,8 +30,9 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-gray-300 mb-6 max-w-md">
-              LoveSync is the premier Christian dating app that brings together believers 
-              who are looking for meaningful, faith-based relationships.
+              LoveSync is the premier Christian dating app that brings together
+              believers who are looking for meaningful, faith-based
+              relationships.
             </p>
             <div className="flex space-x-4">
               <motion.a
@@ -60,11 +70,46 @@ export default function Footer() {
           <div>
             <h4 className="text-lg font-semibold mb-6">Quick Links</h4>
             <ul className="space-y-3">
-              <li><a href="#" className="text-gray-300 hover:text-white transition-colors duration-300">About Us</a></li>
-              <li><a href="#" className="text-gray-300 hover:text-white transition-colors duration-300">How It Works</a></li>
-              <li><a href="#" className="text-gray-300 hover:text-white transition-colors duration-300">Success Stories</a></li>
-              <li><a href="#" className="text-gray-300 hover:text-white transition-colors duration-300">Safety & Privacy</a></li>
-              <li><a href="#" className="text-gray-300 hover:text-white transition-colors duration-300">Community Guidelines</a></li>
+              <li>
+                <a
+                  href="#"
+                  className="text-gray-300 hover:text-white transition-colors duration-300"
+                >
+                  About Us
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#"
+                  className="text-gray-300 hover:text-white transition-colors duration-300"
+                >
+                  How It Works
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#"
+                  className="text-gray-300 hover:text-white transition-colors duration-300"
+                >
+                  Success Stories
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#"
+                  className="text-gray-300 hover:text-white transition-colors duration-300"
+                >
+                  Safety & Privacy
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#"
+                  className="text-gray-300 hover:text-white transition-colors duration-300"
+                >
+                  Community Guidelines
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -72,11 +117,46 @@ export default function Footer() {
           <div>
             <h4 className="text-lg font-semibold mb-6">Support</h4>
             <ul className="space-y-3">
-              <li><a href="#" className="text-gray-300 hover:text-white transition-colors duration-300">Help Center</a></li>
-              <li><a href="#" className="text-gray-300 hover:text-white transition-colors duration-300">Contact Us</a></li>
-              <li><a href="#" className="text-gray-300 hover:text-white transition-colors duration-300">FAQ</a></li>
-              <li><a href="#" className="text-gray-300 hover:text-white transition-colors duration-300">Report an Issue</a></li>
-              <li><a href="#" className="text-gray-300 hover:text-white transition-colors duration-300">Feedback</a></li>
+              <li>
+                <a
+                  href="#"
+                  className="text-gray-300 hover:text-white transition-colors duration-300"
+                >
+                  Help Center
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#"
+                  className="text-gray-300 hover:text-white transition-colors duration-300"
+                >
+                  Contact Us
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#"
+                  className="text-gray-300 hover:text-white transition-colors duration-300"
+                >
+                  FAQ
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#"
+                  className="text-gray-300 hover:text-white transition-colors duration-300"
+                >
+                  Report an Issue
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#"
+                  className="text-gray-300 hover:text-white transition-colors duration-300"
+                >
+                  Feedback
+                </a>
+              </li>
             </ul>
           </div>
         </div>
@@ -105,12 +185,33 @@ export default function Footer() {
             © 2024 LoveSync. All rights reserved.
           </p>
           <div className="flex space-x-6 text-sm">
-            <a href="#" className="text-gray-400 hover:text-white transition-colors duration-300">Privacy Policy</a>
-            <a href="#" className="text-gray-400 hover:text-white transition-colors duration-300">Terms of Service</a>
-            <a href="#" className="text-gray-400 hover:text-white transition-colors duration-300">Cookie Policy</a>
+            <a
+              href="#"
+              className="text-gray-400 hover:text-white transition-colors duration-300"
+            >
+              Privacy Policy
+            </a>
+            <a
+              href="#"
+              className="text-gray-400 hover:text-white transition-colors duration-300"
+            >
+              Terms of Service
+            </a>
+            <a
+              href="#"
+              className="text-gray-400 hover:text-white transition-colors duration-300"
+            >
+              Cookie Policy
+            </a>
           </div>
         </div>
       </div>
     </footer>
-  )
+  );
 }
+
+
+
+
+
+
