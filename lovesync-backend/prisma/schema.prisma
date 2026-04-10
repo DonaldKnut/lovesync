@@ -1,0 +1,888 @@
+// schema.prisma
+
+// Generator and datasource remain the same
+
+generator client {
+  provider = "prisma-client-js"
+  //  output   = "node_modules/@prisma/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Enums
+
+enum Role {
+  USER
+  MENTOR
+  ADMIN
+}
+
+// New Faith Journey Paths
+enum SpiritualPathType {
+  BIBLE_STUDY
+  MISSIONS
+  WORSHIP
+  FAMILY
+  EVANGELISM
+  DISCIPLESHIP
+  COMMUNITY_SERVICE
+  SOCIAL_JUSTICE
+  YOUTH_MINISTRY
+  PRAYER_WARRIOR
+}
+
+// Prayer Circle Types
+enum PrayerCircleType {
+  MARRIAGE_SEEKING
+  MINISTRY_PARTNERSHIP
+  FAMILY_BUILDING
+  SPIRITUAL_GROWTH
+  MISSION_WORK
+  CHURCH_PLANTING
+  YOUTH_MENTORSHIP
+  PRAYER_WARRIOR
+}
+
+enum PrayerCircleStatus {
+  ACTIVE
+  COMPLETED
+  EXPIRED
+  CANCELLED
+}
+
+// Journey Progress
+enum JourneyProgressStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+  PAUSED
+}
+
+// Enhanced Matching
+enum MatchType {
+  PRAYER_CIRCLE_MATCH
+  JOURNEY_PATH_MATCH
+  CHURCH_MATCH
+  MENTOR_ENDORSED_MATCH
+  AI_COMPATIBILITY_MATCH
+}
+
+// Legacy Swipe Types (for backward compatibility)
+enum SwipeType {
+  LIKE
+  PASS
+  SUPER_LIKE
+  PRAYER_REQUEST
+}
+
+enum MatchStatus {
+  PENDING
+  MATCHED
+  REJECTED
+  EXPIRED
+  IN_JOURNEY
+  COMPLETED
+}
+
+enum MessageType {
+  TEXT
+  IMAGE
+  VOICE
+  PRAYER_REQUEST
+  DEVOTIONAL_SHARE
+  JOURNEY_UPDATE
+  PATH_PROGRESS
+}
+
+enum EventType {
+  PRAYER_MEETING
+  BIBLE_STUDY
+  SOCIAL_GATHERING
+  MISSION_TRIP
+  WORSHIP_SERVICE
+  JOURNEY_MEETUP
+  PATH_COMPLETION
+}
+
+enum NotificationType {
+  NEW_MATCH
+  NEW_MESSAGE
+  PRAYER_REQUEST
+  EVENT_INVITE
+  MENTOR_ENDORSEMENT
+  PROFILE_VIEW
+  FAITH_MILESTONE
+  PRAYER_PARTNER_REQUEST
+  JOURNEY_INVITE
+  PATH_COMPLETION
+  CIRCLE_JOIN
+  CIRCLE_COMPLETION
+  ORDER_CONFIRMED
+  ORDER_UPDATED
+  SECURITY_ALERT
+}
+
+enum FaithMilestoneType {
+  PRAYER_TOGETHER
+  BIBLE_STUDY
+  CHURCH_VISIT
+  SPIRITUAL_CONVERSATION
+  MISSION_WORK
+  WORSHIP_TOGETHER
+  PATH_COMPLETION
+  CIRCLE_PARTICIPATION
+}
+
+enum ProfileVerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+  FLAGGED
+}
+
+enum AIAnalysisStatus {
+  PENDING
+  APPROVED
+  FLAGGED
+  MANUAL_REVIEW
+}
+
+// Add these enums after the existing ones
+enum ProductCategory {
+  CLOTHING
+  ACCESSORIES
+  BOOKS
+  HOME_DECOR
+  JEWELRY
+  DIGITAL
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  REFUNDED
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+enum SecurityEventType {
+  SUSPICIOUS_LOGIN
+  RATE_LIMIT_EXCEEDED
+  MULTIPLE_FAILED_ATTEMPTS
+  UNUSUAL_ACTIVITY
+  GEOGRAPHIC_ANOMALY
+  DEVICE_MISMATCH
+}
+
+// Models
+
+model User {
+  id             String   @id @default(uuid())
+  email          String   @unique
+  password       String
+  username       String   @unique
+  firstName      String?
+  lastName       String?
+  avatarUrl      String?
+  verificationToken String?
+  age         Int?
+  gender      String?
+  location    String?
+  faithLevel  String?
+  bio            String?
+  denomination   String?
+  spiritualGoals String[] @default([])
+  role           Role     @default(USER)
+  isMentor       Boolean  @default(false)
+  emailVerified     Boolean  @default(false)
+  isProfileComplete Boolean  @default(false)
+  
+  // Enhanced profile fields
+  occupation     String?
+  education      String?
+  height         Int? // in cm
+  relationshipGoals String[] @default([])
+  dealBreakers   String[] @default([])
+  interests      String[] @default([])
+  languages      String[] @default([])
+  photos         Photo[]
+  lastActive     DateTime @default(now())
+  isOnline       Boolean  @default(false)
+  premiumUntil   DateTime?
+  isVerified     Boolean  @default(false)
+
+  // Faith-based profile fields
+  baptismDate    DateTime?
+  churchMemberSince DateTime?
+  favoriteBibleVerse String?
+  spiritualJourney String?
+  ministryInvolvement String[] @default([])
+  prayerLife     String? // "Daily", "Weekly", "Occasionally", "Seeking"
+  bibleStudyFrequency String? // "Daily", "Weekly", "Monthly", "Rarely"
+  worshipStyle   String[] @default([]) // "Contemporary", "Traditional", "Charismatic", etc.
+  missionExperience String[] @default([])
+  spiritualMentor String?
+  faithChallenges String?
+  testimony      String?
+
+  // Nigerian-specific fields
+  tribe          String?
+  state          String?
+  localGovernment String?
+  familyValues   String[] @default([])
+  culturalBackground String?
+
+  // AI and verification fields
+  profileVerificationStatus ProfileVerificationStatus @default(PENDING)
+  aiAnalysisStatus    AIAnalysisStatus @default(PENDING)
+  aiTrustScore        Float? // 0-100 score from AI analysis
+  lastAiAnalysis      DateTime?
+  verificationDocuments VerificationDocument[]
+  aiFlags             AIFlag[]
+
+  // New Journey and Circle relationships
+  spiritualPaths      UserSpiritualPath[]
+  prayerCircles       UserPrayerCircle[]
+  journeyProgress     JourneyProgress[]
+  pathCompletions     PathCompletion[]
+  circleCompletions   CircleCompletion[]
+
+  churchId       String?
+  church         Church?  @relation(fields: [churchId], references: [id])
+
+  mentorEndorsedById String?
+  mentorEndorsedBy   User?     @relation("MentorEndorsement", fields: [mentorEndorsedById], references: [id])
+  endorsedUsers      User[]    @relation("MentorEndorsement")
+
+  preferences     UserPreference?
+  testimonies     Testimony[]
+  prayerMatches   PrayerMatch[] @relation("PrayerParticipantA")
+  prayerRequests  PrayerMatch[] @relation("PrayerParticipantB")
+  matchInsights   MatchInsight[] @relation("InsightsAsUserA")
+  insightsForMe   MatchInsight[] @relation("InsightsAsUserB")
+
+  // Faith-based interactions
+  faithMilestones FaithMilestone[] @relation("MilestoneUserA")
+  faithMilestonesReceived FaithMilestone[] @relation("MilestoneUserB")
+  prayerPartnerships PrayerPartnership[] @relation("PartnershipUserA")
+  prayerPartnershipsReceived PrayerPartnership[] @relation("PartnershipUserB")
+  spiritualConversations SpiritualConversation[] @relation("ConversationUserA")
+  spiritualConversationsReceived SpiritualConversation[] @relation("ConversationUserB")
+
+  // New relationships
+  sentSwipes      Swipe[] @relation("SwipeSender")
+  receivedSwipes  Swipe[] @relation("SwipeReceiver")
+  matches         Match[] @relation("MatchUserA")
+  matchedWith     Match[] @relation("MatchUserB")
+  sentMessages    Message[] @relation("MessageSender")
+  receivedMessages Message[] @relation("MessageReceiver")
+  conversations   Conversation[] @relation("ConversationParticipant")
+  events          Event[] @relation("EventOrganizer")
+  eventParticipants EventParticipant[]
+  notifications   Notification[] @relation("NotificationRecipient")
+  reports         Report[] @relation("ReportReporter")
+  reportedBy      Report[] @relation("ReportReported")
+  blocks          Block[] @relation("BlockBlocker")
+  blockedBy       Block[] @relation("BlockBlocked")
+
+  // E-commerce relationships
+  orders          Order[]
+  wishlist        Wishlist[]
+  
+  // Security relationships
+  securityEvents  SecurityEvent[]
+  rateLimits      RateLimit[]
+  sessions        UserSession[]
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Photo {
+  id        String   @id @default(uuid())
+  userId    String
+  url       String
+  caption   String?
+  isPrimary Boolean  @default(false)
+  order     Int      @default(0)
+  aiAnalysis AIPhotoAnalysis?
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model AIPhotoAnalysis {
+  id        String   @id @default(uuid())
+  photoId   String   @unique
+  isRealPerson Boolean
+  confidence Float
+  ageEstimate Int?
+  genderEstimate String?
+  faceCount  Int?
+  inappropriateContent Boolean @default(false)
+  analysisData Json?
+  analyzedAt DateTime @default(now())
+
+  photo     Photo    @relation(fields: [photoId], references: [id], onDelete: Cascade)
+}
+
+model VerificationDocument {
+  id        String   @id @default(uuid())
+  userId    String
+  documentType String // "ID", "SELFIE", "CHURCH_LETTER", "MENTOR_REFERENCE"
+  url       String
+  status    String   @default("PENDING") // "PENDING", "APPROVED", "REJECTED"
+  verifiedAt DateTime?
+  verifiedBy String?
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model AIFlag {
+  id        String   @id @default(uuid())
+  userId    String
+  flagType  String   // "FAKE_PROFILE", "INAPPROPRIATE_CONTENT", "SUSPICIOUS_BEHAVIOR"
+  confidence Float
+  description String
+  resolved   Boolean  @default(false)
+  resolvedAt DateTime?
+  resolvedBy String?
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model FaithMilestone {
+  id        String   @id @default(uuid())
+  userAId   String
+  userBId   String
+  milestoneType FaithMilestoneType
+  title     String
+  description String
+  completedAt DateTime?
+  isVerified Boolean  @default(false)
+  verifiedBy String?
+  createdAt DateTime @default(now())
+
+  userA     User     @relation("MilestoneUserA", fields: [userAId], references: [id], onDelete: Cascade)
+  userB     User     @relation("MilestoneUserB", fields: [userBId], references: [id], onDelete: Cascade)
+}
+
+model PrayerPartnership {
+  id        String   @id @default(uuid())
+  userAId   String
+  userBId   String
+  status    String   @default("PENDING") // "PENDING", "ACTIVE", "COMPLETED"
+  prayerTopics String[]
+  startDate DateTime @default(now())
+  endDate   DateTime?
+  completedAt DateTime?
+  createdAt DateTime @default(now())
+
+  userA     User     @relation("PartnershipUserA", fields: [userAId], references: [id], onDelete: Cascade)
+  userB     User     @relation("PartnershipUserB", fields: [userBId], references: [id], onDelete: Cascade)
+}
+
+model SpiritualConversation {
+  id        String   @id @default(uuid())
+  userAId   String
+  userBId   String
+  topic     String
+  duration  Int? // in minutes
+  notes     String?
+  isCompleted Boolean @default(false)
+  completedAt DateTime?
+  createdAt DateTime @default(now())
+
+  userA     User     @relation("ConversationUserA", fields: [userAId], references: [id], onDelete: Cascade)
+  userB     User     @relation("ConversationUserB", fields: [userBId], references: [id], onDelete: Cascade)
+}
+
+model UserPreference {
+  id               String   @id @default(uuid())
+  userId           String   @unique
+  preferredAgeMin  Int
+  preferredAgeMax  Int
+  preferredGender  String
+  preferredFaith   String
+  locationRadiusKm Int
+  prayerFirst      Boolean  @default(true)
+  
+  // Enhanced preferences
+  preferredDenomination String[]
+  preferredEducation    String[]
+  preferredHeightMin    Int?
+  preferredHeightMax    Int?
+  preferredOccupation   String[]
+  dealBreakers          String[]
+  mustHaveValues        String[]
+  openToLongDistance    Boolean  @default(false)
+  openToDifferentDenomination Boolean @default(true)
+
+  // Faith-based preferences
+  requirePrayerPartnership Boolean @default(false)
+  requireChurchAttendance Boolean @default(false)
+  requireBibleStudy Boolean @default(false)
+  requireMentorship Boolean @default(false)
+  preferredWorshipStyle String[]
+  preferredMinistryInvolvement String[]
+  requireSpiritualMaturity Boolean @default(false)
+
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Swipe {
+  id         String    @id @default(uuid())
+  swiperId   String
+  swipedId   String
+  swipeType  SwipeType
+  message    String? // For super likes or prayer requests
+  createdAt  DateTime  @default(now())
+
+  swiper     User      @relation("SwipeSender", fields: [swiperId], references: [id], onDelete: Cascade)
+  swiped     User      @relation("SwipeReceiver", fields: [swipedId], references: [id], onDelete: Cascade)
+
+  @@unique([swiperId, swipedId])
+}
+
+// Enhanced Match model
+model Match {
+  id        String   @id @default(uuid())
+  userAId   String
+  userBId   String
+  matchType MatchType
+  status    MatchStatus @default(PENDING)
+  matchedAt DateTime @default(now())
+  
+  // Journey-based matching
+  pathId    String?
+  circleId  String?
+  journeyProgress Int @default(0) // 0-100
+  
+  // Faith-based progression
+  prayerPartnershipStarted Boolean @default(false)
+  prayerPartnershipDate DateTime?
+  faithMilestonesCompleted Int @default(0)
+  messagingUnlocked Boolean @default(false)
+  messagingUnlockedAt DateTime?
+  spiritualConversationsCompleted Int @default(0)
+  
+  // AI compatibility
+  aiCompatibilityScore Float?
+  aiInsights String[]
+  aiRecommendations String[]
+
+  // Relationships
+  userA     User     @relation("MatchUserA", fields: [userAId], references: [id], onDelete: Cascade)
+  userB     User     @relation("MatchUserB", fields: [userBId], references: [id], onDelete: Cascade)
+  path      SpiritualPath? @relation(fields: [pathId], references: [id])
+  circle    PrayerCircle? @relation("CircleMatch", fields: [circleId], references: [id])
+  conversation Conversation?
+
+  @@unique([userAId, userBId])
+}
+
+model Conversation {
+  id        String   @id @default(uuid())
+  matchId   String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  match     Match    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  messages  Message[]
+  participants User[] @relation("ConversationParticipant")
+}
+
+model Message {
+  id             String      @id @default(uuid())
+  conversationId String
+  senderId       String
+  receiverId     String
+  content        String
+  messageType    MessageType @default(TEXT)
+  isRead         Boolean     @default(false)
+  readAt         DateTime?
+  createdAt      DateTime    @default(now())
+
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender         User         @relation("MessageSender", fields: [senderId], references: [id], onDelete: Cascade)
+  receiver       User         @relation("MessageReceiver", fields: [receiverId], references: [id], onDelete: Cascade)
+}
+
+model Event {
+  id          String    @id @default(uuid())
+  title       String
+  description String
+  eventType   EventType
+  organizerId String
+  location    String
+  latitude    Float?
+  longitude   Float?
+  startTime   DateTime
+  endTime     DateTime
+  maxParticipants Int?
+  isPublic    Boolean   @default(true)
+  imageUrl    String?
+  createdAt   DateTime  @default(now())
+
+  organizer   User      @relation("EventOrganizer", fields: [organizerId], references: [id], onDelete: Cascade)
+  participants EventParticipant[]
+}
+
+model EventParticipant {
+  id        String   @id @default(uuid())
+  eventId   String
+  userId    String
+  status    String   @default("PENDING") // PENDING, CONFIRMED, DECLINED
+  createdAt DateTime @default(now())
+
+  event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, userId])
+}
+
+model Notification {
+  id               String           @id @default(uuid())
+  recipientId      String
+  type             NotificationType
+  title            String
+  message          String
+  data             Json?
+  isRead           Boolean          @default(false)
+  readAt           DateTime?
+  createdAt        DateTime         @default(now())
+
+  recipient        User             @relation("NotificationRecipient", fields: [recipientId], references: [id], onDelete: Cascade)
+}
+
+model Report {
+  id          String   @id @default(uuid())
+  reporterId  String
+  reportedId  String
+  reason      String
+  description String?
+  status      String   @default("PENDING") // PENDING, REVIEWED, RESOLVED
+  createdAt   DateTime @default(now())
+
+  reporter    User     @relation("ReportReporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  reported    User     @relation("ReportReported", fields: [reportedId], references: [id], onDelete: Cascade)
+}
+
+model Block {
+  id        String   @id @default(uuid())
+  blockerId String
+  blockedId String
+  createdAt DateTime @default(now())
+
+  blocker   User     @relation("BlockBlocker", fields: [blockerId], references: [id], onDelete: Cascade)
+  blocked   User     @relation("BlockBlocked", fields: [blockedId], references: [id], onDelete: Cascade)
+
+  @@unique([blockerId, blockedId])
+}
+
+model Testimony {
+  id           String   @id @default(uuid())
+  userId       String
+  content      String
+  approved     Boolean  @default(false)
+  submittedAt  DateTime @default(now())
+
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model PrayerMatch {
+  id         String   @id @default(uuid())
+  userAId    String
+  userBId    String
+  startedAt  DateTime @default(now())
+  isComplete Boolean  @default(false)
+
+  userA      User     @relation("PrayerParticipantA", fields: [userAId], references: [id], onDelete: Cascade)
+  userB      User     @relation("PrayerParticipantB", fields: [userBId], references: [id], onDelete: Cascade)
+}
+
+model MatchInsight {
+  id        String   @id @default(uuid())
+  userAId   String
+  userBId   String
+  insight   String
+  createdAt DateTime @default(now())
+
+  userA     User     @relation("InsightsAsUserA", fields: [userAId], references: [id], onDelete: Cascade)
+  userB     User     @relation("InsightsAsUserB", fields: [userBId], references: [id], onDelete: Cascade)
+}
+
+model Church {
+  id           String   @id @default(uuid())
+  name         String
+  shortName    String?
+  denomination String
+  hqLocation   String?
+  city         String
+  state        String
+  country      String
+
+  users        User[]
+  createdAt    DateTime @default(now())
+}
+
+model Product {
+  id          String         @id @default(uuid())
+  name        String
+  description String
+  price       Float
+  category    ProductCategory
+  imageUrl    String
+  isActive    Boolean        @default(true)
+  stockQuantity Int          @default(0)
+  sku         String         @unique
+  tags        String[]       @default([])
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  orderItems  OrderItem[]
+  wishlist    Wishlist[]
+}
+
+model Order {
+  id            String        @id @default(uuid())
+  userId        String
+  orderNumber   String        @unique
+  status        OrderStatus   @default(PENDING)
+  paymentStatus PaymentStatus @default(PENDING)
+  subtotal      Float
+  tax           Float
+  shipping      Float
+  total         Float
+  shippingAddress Json
+  billingAddress  Json
+  notes         String?
+  trackingNumber String?
+  shippedAt     DateTime?
+  deliveredAt   DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  orderItems    OrderItem[]
+  payments      Payment[]
+}
+
+model OrderItem {
+  id        String   @id @default(uuid())
+  orderId   String
+  productId String
+  quantity  Int
+  price     Float
+  createdAt DateTime @default(now())
+
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model Payment {
+  id            String        @id @default(uuid())
+  orderId       String
+  amount        Float
+  currency      String        @default("USD")
+  paymentMethod String
+  status        PaymentStatus @default(PENDING)
+  transactionId String?
+  gatewayResponse Json?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  order         Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model SecurityEvent {
+  id          String           @id @default(uuid())
+  userId      String?
+  eventType   SecurityEventType
+  description String
+  ipAddress   String?
+  userAgent   String?
+  location    String?
+  severity    String           @default("MEDIUM") // LOW, MEDIUM, HIGH, CRITICAL
+  resolved    Boolean          @default(false)
+  resolvedAt  DateTime?
+  resolvedBy  String?
+  createdAt   DateTime         @default(now())
+
+  user        User?            @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model RateLimit {
+  id        String   @id @default(uuid())
+  userId    String?
+  ipAddress String
+  endpoint  String
+  method    String
+  count     Int      @default(1)
+  windowStart DateTime @default(now())
+  createdAt DateTime @default(now())
+
+  user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, ipAddress, endpoint, method])
+}
+
+model UserSession {
+  id           String   @id @default(uuid())
+  userId       String
+  sessionToken String   @unique
+  deviceInfo   Json?
+  ipAddress    String?
+  userAgent    String?
+  isActive     Boolean  @default(true)
+  lastActivity DateTime @default(now())
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Wishlist {
+  id        String   @id @default(uuid())
+  userId    String
+  productId String
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+}
+
+// New Models for Prayer Circles and Faith Journeys
+
+model SpiritualPath {
+  id          String   @id @default(uuid())
+  type        SpiritualPathType
+  name        String
+  description String
+  icon        String
+  color       String
+  duration    Int      // in days
+  requirements String[]
+  rewards     String[]
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relationships
+  users       UserSpiritualPath[]
+  completions PathCompletion[]
+  matches     Match[]
+}
+
+model UserSpiritualPath {
+  id            String   @id @default(uuid())
+  userId        String
+  pathId        String
+  joinedAt      DateTime @default(now())
+  isActive      Boolean  @default(true)
+  progress      Int      @default(0) // 0-100
+  lastActivity  DateTime @default(now())
+
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  path          SpiritualPath @relation(fields: [pathId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, pathId])
+}
+
+model PathCompletion {
+  id        String   @id @default(uuid())
+  userId    String
+  pathId    String
+  completedAt DateTime @default(now())
+  certificate String? // URL to completion certificate
+  notes     String?
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  path      SpiritualPath @relation(fields: [pathId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, pathId])
+}
+
+model PrayerCircle {
+  id          String   @id @default(uuid())
+  type        PrayerCircleType
+  name        String
+  description String
+  intention   String
+  duration    Int      // in days
+  maxMembers  Int      @default(20)
+  currentMembers Int   @default(0)
+  status      PrayerCircleStatus @default(ACTIVE)
+  startDate   DateTime
+  endDate     DateTime
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relationships
+  members     UserPrayerCircle[]
+  completions CircleCompletion[]
+  matches     Match[] @relation("CircleMatch")
+}
+
+model UserPrayerCircle {
+  id            String   @id @default(uuid())
+  userId        String
+  circleId      String
+  joinedAt      DateTime @default(now())
+  isActive      Boolean  @default(true)
+  prayerCount   Int      @default(0)
+  lastPrayer    DateTime?
+
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  circle        PrayerCircle @relation(fields: [circleId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, circleId])
+}
+
+model CircleCompletion {
+  id        String   @id @default(uuid())
+  userId    String
+  circleId  String
+  completedAt DateTime @default(now())
+  prayerCount Int
+  testimony String?
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  circle    PrayerCircle @relation(fields: [circleId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, circleId])
+}
+
+model JourneyProgress {
+  id        String   @id @default(uuid())
+  userId    String
+  status    JourneyProgressStatus @default(NOT_STARTED)
+  currentPath String?
+  currentCircle String?
+  totalPathsCompleted Int @default(0)
+  totalCirclesCompleted Int @default(0)
+  totalPrayerTime Int @default(0) // in minutes
+  lastActivity DateTime @default(now())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId])
+}

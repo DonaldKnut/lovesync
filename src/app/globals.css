@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #1a1c4b;
+  --accent-gold: #d4af37;
+  --accent-gold-glow: rgba(212, 175, 55, 0.3);
+  --celestial-indigo: #f0f4ff;
+  --divine-purple: #f5f0ff;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(0, 0, 0, 0.05);
+}
+
+.dark {
+  --background: #030303;
+  --foreground: #fcfcfc;
+  --accent-gold: #d4af37;
+  --accent-gold-glow: rgba(212, 175, 55, 0.3);
+  --celestial-indigo: #1a1c4b;
+  --divine-purple: #4a148c;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--background)] text-[var(--foreground)] selection:bg-[var(--accent-gold)] selection:text-black;
+    @apply transition-colors duration-500;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+@layer components {
+  .glass-morphism {
+    @apply bg-[var(--glass-bg)] backdrop-blur-xl border border-[var(--glass-border)] 
+           shadow-[0_8px_32px_0_rgba(0,0,0,0.1)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.37)];
+    @apply transition-all duration-500;
+  }
+  
+  .celestial-button {
+    @apply relative overflow-hidden bg-[var(--foreground)] text-[var(--background)] px-8 py-4 rounded-full font-semibold 
+           transition-all duration-500 hover:scale-105 hover:shadow-[0_0_30px_rgba(255,255,255,0.1)]
+           active:scale-95;
+    @apply dark:bg-white dark:text-black;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(var(--foreground), 0.5);
+  }
+
+  .gold-gradient {
+    @apply bg-gradient-to-r from-[#B8860B] via-[#D4AF37] to-[#FFD700] bg-clip-text text-transparent;
+  }
+}
+
+/* Custom Animations */
+@keyframes celestial-float {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+  50% { transform: translateY(-20px) scale(1.1); opacity: 0.6; }
+}
+
+@keyframes god-rays {
+  0% { transform: rotate(0deg) scale(1); opacity: 0.3; }
+  50% { transform: rotate(180deg) scale(1.5); opacity: 0.1; }
+  100% { transform: rotate(360deg) scale(1); opacity: 0.3; }
+}
+
+.animate-celestial {
+  animation: celestial-float 8s ease-in-out infinite;
+}
+
+.animate-god-rays {
+  animation: god-rays 20s linear infinite;
+}
+
+.glow-orb {
+  @apply absolute rounded-full blur-[120px] opacity-20 pointer-events-none transition-all duration-1000;
+}
+
+/* Noise Grain Effect */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  content: "";
+  opacity: 0.05;
+  z-index: 9999;
+  pointer-events: none;
+  background: url("https://grainy-gradients.vercel.app/noise.svg");
+  @apply dark:opacity-[0.07];
+}
+
+/* Custom Cursor */
+.custom-cursor {
+  width: 20px;
+  height: 20px;
+  background: var(--accent-gold);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 10000;
+  mix-blend-mode: difference;
+  transition: transform 0.1s ease-out;
+}
+
+/* Scroll Progress Bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--accent-gold), transparent);
+  z-index: 10001;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+  background: var(--background);
+}
